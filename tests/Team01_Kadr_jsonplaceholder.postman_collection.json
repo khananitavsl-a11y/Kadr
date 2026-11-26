@@ -1,0 +1,123 @@
+{
+  "info": {
+    "_postman_id": "99fbe9f0-0709-4b3c-81e1-90dc49f390ff",
+    "name": "Team01 Kadr — этап 4 · JSONPlaceholder",
+    "description": "Учебная коллекция этапа 4: три запроса к jsonplaceholder.typicode.com с проверкой кода ответа и тела. Запуск: Postman → Run collection или newman run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-01 Получить пост №1 (GET, позитивный)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Код ответа 200', () => pm.response.to.have.status(200));",
+              "const p = pm.response.json();",
+              "pm.test('Вернулся пост с id = 1', () => pm.expect(p.id).to.eql(1));",
+              "pm.test('Автор поста — пользователь 1', () => pm.expect(p.userId).to.eql(1));",
+              "pm.test('Заголовок не пустой', () => pm.expect(p.title).to.be.a('string').and.not.empty);",
+              "pm.test('Ответ быстрее 2 с', () => pm.expect(pm.response.responseTime).to.be.below(2000));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-02 Создать пост (POST, позитивный)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Код ответа 201 Created', () => pm.response.to.have.status(201));",
+              "const p = pm.response.json();",
+              "pm.test('Сервер присвоил id 101', () => pm.expect(p.id).to.eql(101));",
+              "pm.test('Заголовок сохранился как отправлен', () => pm.expect(p.title).to.eql('Бриф: 3 Reels для кофейни'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=UTF-8"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Бриф: 3 Reels для кофейни\",\n  \"body\": \"Съёмка 12 декабря, срок 5 дней\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-03 Несуществующий пост (GET, негативный)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Код ответа 404 Not Found', () => pm.response.to.have.status(404));",
+              "pm.test('Тело ответа пустое: {}', () => pm.expect(pm.response.json()).to.eql({}));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "9999"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://jsonplaceholder.typicode.com",
+      "type": "string"
+    }
+  ]
+}
