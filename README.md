@@ -23,9 +23,9 @@ Kadr помогает кафе, магазинам и салонам найти 
 | Папка или файл | Что лежит |
 |---|---|
 | `README.md` | Название продукта, состав команды и роли, ссылки на PDF этапов и доску задач |
-| [`docs/`](docs) | Проектная работа: главы 1–3 и глава 4 (PDF), документы этапов 1–2, функциональные требования и технический долг (CSV) |
+| [`docs/`](docs) | Проектная работа: главы 1–3 и глава 4 (PDF), документы этапов 1–2, функциональные требования (CSV) |
 | [`models/`](models) | Исходники моделей глав 2 и 3 (BPMN, Mermaid, DBML, draw.io), версии рисунков для печати и PNG |
-| [`tests/`](tests) | Матрица трассируемости со статусами тестов, чек-лист TC-001…079 и TC-N01…N09, подробные тест-кейсы, баг-репорты, коллекция Postman и снимок её прогона |
+| [`tests/`](tests) | Коллекция Postman и снимок её прогона |
 | [`team/`](team) | Устав команды, распределение ролей, правила работы |
 
 ## В цифрах
@@ -33,7 +33,7 @@ Kadr помогает кафе, магазинам и салонам найти 
 
 ## Ссылки
 - Доска задач: [Trello](https://trello.com/b/lsgWiv2q/kadr-software)
-- Трекер дефектов этапа 4: [Trello «Kadr — дефекты, этап 4»](https://trello.com/b/bDE3tzTz/kadr-дефекты-этап-4) · копия в [`tests/defects.csv`](tests/defects.csv)
+- Трекер дефектов этапа 4: [Trello «Kadr — дефекты, этап 4»](https://trello.com/b/bDE3tzTz/kadr-дефекты-этап-4)
 - Анкета для креаторов: [Google Forms](https://docs.google.com/forms/d/1026163lUxtzqyhTAOLTcgVSQdg8htr0i8VHS_uYJSok/viewform)
 - Анкета для SMM-менеджеров: [Google Forms](https://docs.google.com/forms/d/1UHm3iUVHsz5J5uMaTe4kNvqWpsX5wsvu8DakMYWLgmY/viewform)
 - Презентации этапов (Canva):
